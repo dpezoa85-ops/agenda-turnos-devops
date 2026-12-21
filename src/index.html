@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Turnos — Red Ambulatoria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <h1>Agenda Turnos</h1>
+      <p>Portal de información y solicitud de horas médicas (entorno de desarrollo simulado)</p>
+      <div class="estado" id="estado-servicio">Estado del servicio: Operativo (simulado)</div>
+    </header>
+
+    <section class="panel">
+      <h2>Especialidades y horarios disponibles</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Especialidad</th>
+            <th>Centro</th>
+            <th>Bloques disponibles</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Medicina General</td>
+            <td>Centro Norte</td>
+            <td>08:30, 09:15, 11:00</td>
+          </tr>
+          <tr>
+            <td>Pediatría</td>
+            <td>Centro Sur</td>
+            <td>10:00, 10:45, 15:30</td>
+          </tr>
+          <tr>
+            <td>Kinesiología</td>
+            <td>Centro Oriente</td>
+            <td>09:00, 14:00, 16:15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Solicitud de hora médica (referencial)</h2>
+      <form id="form-turno" onsubmit="event.preventDefault(); document.getElementById('msg-turno').textContent='Solicitud registrada en modo simulación (sin envío externo).';">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required placeholder="Ej. Camila Rojas" />
+
+        <label for="especialidad">Especialidad</label>
+        <select id="especialidad" name="especialidad">
+          <option value="Medicina General">Medicina General</option>
+          <option value="Pediatría">Pediatría</option>
+          <option value="Kinesiología">Kinesiología</option>
+        </select>
+
+        <label for="horario">Horario preferido</label>
+        <input id="horario" name="horario" type="text" value="09:15" />
+
+        <button type="submit">Solicitar hora</button>
+      </form>
+      <p id="msg-turno" class="aviso"></p>
+      <p class="pie"><a href="verificacion.html">Ver página de verificación (verificacion.html)</a></p>
+    </section>
+  </main>
+</body>
+</html>
